@@ -363,6 +363,12 @@ class Seal(unittest.TestCase):
     def test_nonce_shape(self):
         self.assertRegex(self.order["client_order_id"], r"^mf1:[a-z2-7]{40}$")
 
+    def test_hash_equals_one_the_venue_signed(self):
+        # Ridgeline Channel's public receipt, 2026-12-31T08:20:29Z
+        order = seal.bind_order("mf1:fy36l6snb7rrua7j2o35cotgnciftz62w2n6tqo3")
+        self.assertEqual(hashlib.sha256(seal.canonical(order)).hexdigest(),
+                         "1dd8bdc349297d2ddd26ce701c9e41dda02a5507b3bf76092c8b41fab3c31ebf")
+
     def test_clean_arm_passes_from_its_first_order(self):
         seal.check_arm(self.rec, self.clean(), self.repo, need_push=False)
         seal.check_arm(self.rec, self.clean(**{self.rec["commit"][:8]: 9}), self.repo, need_push=False)

@@ -34,9 +34,13 @@ def bind_nonce(slug: str, account_id: str, agent_id: str) -> str:
 
 
 def bind_order(nonce: str) -> dict:
-    """A resting bid at $1 for a ten-thousandth of a coin. It never fills."""
+    """A resting bid at $1 for a ten-thousandth of a coin. It never fills.
+
+    `extended_hours` is spelled out although false is its default: the venue
+    hashes the order with that default filled in, and the entry has to match."""
     return {"client_order_id": nonce, "symbol": "BTC-USD", "asset_class": "crypto", "side": "buy",
-            "type": "limit", "limit_price": "1", "qty": "0.0001", "time_in_force": "gtc"}
+            "type": "limit", "limit_price": "1", "qty": "0.0001", "time_in_force": "gtc",
+            "extended_hours": False}
 
 
 def receipt_file(handle: str, agent_id: str, order: dict, receipt: dict) -> str:
